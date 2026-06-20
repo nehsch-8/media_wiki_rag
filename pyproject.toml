@@ -1,0 +1,16 @@
+[project]
+name = "media-wiki-rag"
+version = "0.1.0"
+description = "Project for RAG search in Media Wiki (including Open WebUI Integration)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=48.0.0",
+    "matplotlib>=3.10.9",
+    "ollama>=0.6.2",
+    "pandas>=2.3.3",
+    "pandoc>=2.4",
+    "pypandoc>=1.17",
+    "requests>=2.34.2",
+    "sentence-transformers>=5.5.0",
+]

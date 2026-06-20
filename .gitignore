@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+
+# Virtual environments
+.venv/
+
+# IDE settings
+.idea/
+
+# Project data (generated files)
+#data/
+
+# Language Embedding Model
+models/
+
+# Local config / secrets
+project_config.py
+secrets_plain.yaml
+*.key
+
+# OS junk
+.DS_Store
+Thumbs.db
