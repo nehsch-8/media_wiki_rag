@@ -25,7 +25,9 @@ def sanitize_filename(name: str) -> str:
     """
     Convert page title into filesystem-safe filename.
     """
-    return re.sub(r"[^a-zA-Z0-9_-]+", "_", name)
+    name = re.sub(r"[^a-zA-Z0-9_-]+", "_", name)
+    name = re.sub(r"_+", "_", name)
+    return name
 
 def chunked(iterable, size=100):
     """
@@ -127,7 +129,7 @@ def iter_page_titles(source_mode: str):
 
 
 # generate download of given pages
-def iter_pages(titles_generator, chunk_size=100):
+def iter_pages(titles_generator, chunk_size=50):
     """
     Streams a given list of pages from a MediaWiki.
 
@@ -279,7 +281,7 @@ def save_pages_as_markdown(titles_generator, cleanup: bool=True):
 
         # build markdown file
         markdown = f"""---
-title: {title}
+title: {json.dumps(title, ensure_ascii=False)}
 page_id: {page_id}
 source: {source_url}
 revision_id: {rev_id}
@@ -318,6 +320,7 @@ def download_wiki_pages(mode: str="markdown", pages: str="custom"):
             - "custom": predefined PAGE_TITLES list
             - "all": full wiki crawl via API
     """
+    print(f"Downloading wiki pages in {mode} mode with pages: {pages}")
     # check validity of arguments
     valid_modes = {"json", "markdown"}
     if mode not in valid_modes:

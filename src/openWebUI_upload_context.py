@@ -19,6 +19,7 @@ from pathlib import Path
 import requests
 import yaml
 import json
+import time
 
 # own, local imports
 from src.config.config_project import LLM_API_BASE, LLM_API_KEY, LLM_KNOWLEDGE_BASE_NAME
@@ -392,7 +393,7 @@ def upload_directory(dir_path):
             # update database
             DB_wiki_files_status.ensure_page_record(page_id, revision_id)
             DB_wiki_files_status.mark_embedded(page_id, file_id)
-
+            time.sleep(2)
 
         except Exception as e:
             print(f"ERROR: {file_path.name}")
